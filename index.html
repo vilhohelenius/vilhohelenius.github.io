@@ -321,17 +321,19 @@
       <div>
         <h3>Morning Hockey</h3>
         <p>Last night's NHL results, with a focus on the Finnish players: their goals, assists and saves in each
-          game, plus standings, scoring leaders, a Finnish scoring race, the playoff bracket, and a page for
-          every player and all 32 teams. Open it with your morning coffee and the box scores are already
-          waiting.</p>
-        <p>Logging in is deliberately light: a username is enough, and it saves your favorite teams and
-          players. A spoiler-hide setting keeps the scores out of sight until you're ready.</p>
+          game, plus standings, scoring leaders, a Finnish scoring race, and a page for every player and all
+          32 teams. It also has an analytics side: expected goals for skaters and goalies, win probabilities
+          for upcoming games, and a playoff forecast from 100,000 simulated seasons. Open it with your
+          morning coffee and the box scores are already waiting.</p>
+        <p>Sign-in is with Google, and the app stores only an anonymous Google ID, never an email. It saves
+          your favorite teams and players, and a spoiler-hide setting keeps the scores out of sight until
+          you've watched the highlights.</p>
         <div class="shots">
           <img src="img/hockey-etusivu-ottelukortti.png" width="1000" height="2168" loading="lazy" alt="Morning Hockey home screen showing a game card with goal timeline">
           <img src="img/hockey-suomiporssi.png" width="1000" height="2168" loading="lazy" alt="Morning Hockey Finnish scoring race table">
           <img src="img/hockey-analytiikka.png" width="1000" height="2168" loading="lazy" alt="Morning Hockey analytics page with line charts of points through the season">
         </div>
-        <p class="stack"><b>Built with</b> TypeScript, Cloudflare Pages and D1, D3 charts, the public NHL API. The interface is in Finnish.</p>
+        <p class="stack"><b>Built with</b> TypeScript on Cloudflare Pages Functions and D1, Python jobs on GitHub Actions that sync the public NHL API every 10 minutes, D3 charts, models from xGoalBoost. The interface is in Finnish.</p>
         <div class="links">
           <a href="https://morning-hockey.pages.dev" target="_blank" rel="noopener">Open the app</a>
           <a href="https://github.com/vilhohelenius/morning-hockey" target="_blank" rel="noopener">Source on GitHub</a>
@@ -350,8 +352,9 @@
           boosting? I trained expected-goals models on about 365,000 shot attempts from three seasons of
           MoneyPuck data and put TabPFN-3.5 up against XGBoost and CatBoost. It's the same question as my
           thesis, on a hockey puck.</p>
-        <p>On equal training data TabPFN came out ahead. With all the data, XGBoost closed the gap and stayed
-          marginally better.</p>
+        <p>TabPFN wins when data is scarce (0.781 vs 0.761 AUC on just 10,000 shots) and on equal training data.
+          XGBoost trained on everything stays marginally ahead, but averaging three TabPFN fits on different
+          100k samples draws level with it (0.8021 vs 0.8017, a gap well inside the test noise).</p>
         <table class="results">
           <caption>Test AUC, trained on 2023&ndash;24, tested on 2025 shots</caption>
           <thead><tr><th scope="col">Model</th><th scope="col">Training shots</th><th scope="col">AUC</th></tr></thead>
@@ -362,13 +365,19 @@
             <tr><td>XGBoost</td><td>100,000</td><td>0.797</td></tr>
             <tr class="win"><td>TabPFN-3.5</td><td>100,000</td><td>0.8005</td></tr>
             <tr><td>XGBoost</td><td>~240,000</td><td>0.802</td></tr>
+            <tr class="win"><td>TabPFN-3.5, 3 fits averaged</td><td>3 &times; 100,000</td><td>0.8021</td></tr>
           </tbody>
         </table>
         <p class="aside">My first model scored 0.84 AUC, better than MoneyPuck's own, which was too good to
           trust. The cause was a data leak: penalty-time columns are recorded after the shot, and a power-play
           goal ends the penalty. Removing them brought the score back to a believable 0.80.</p>
-        <p class="stack"><b>Built with</b> Python, XGBoost, CatBoost, TabPFN-3.5 (Prior Labs API).</p>
+        <p>The same models now run in production. A second model, built on public NHL play-by-play data, gives
+          Morning Hockey its player xG and goalie goals-saved-above-expected, and a win-probability model feeds
+          the game previews and the playoff forecast. There's also a live shot map: click the rink and see the
+          goal chance from that spot.</p>
+        <p class="stack"><b>Built with</b> Python, XGBoost, CatBoost, TabPFN-3.5 (Prior Labs API), Databricks (Free Edition) for Delta tables and the player xG analysis.</p>
         <div class="links">
+          <a href="https://vilhohelenius.github.io/xGoalBoost-tabpfn/demo/" target="_blank" rel="noopener">Try the shot map</a>
           <a href="https://github.com/vilhohelenius/xGoalBoost-tabpfn" target="_blank" rel="noopener">Source on GitHub</a>
         </div>
       </div>
