@@ -300,7 +300,7 @@
         <div><dt>Thesis</dt><dd>ML for BMI prediction from gut microbiome data</dd></div>
         <div><dt>Languages</dt><dd>Finnish (native), English (fluent)</dd></div>
         <div><dt>Tools</dt><dd>Python, R, SQL, Power BI</dd></div>
-        <div><dt>Currently</dt><dd>Building an AI running-coach dashboard</dd></div>
+        <div><dt>Currently</dt><dd>Building a training dashboard with an AI coach</dd></div>
       </dl>
     </div>
   </div>
@@ -403,18 +403,23 @@
     <article class="project">
       <div class="project-meta">
         <div class="status">In progress</div>
-        <div class="kind">Web app</div>
+        <div class="kind">Web app &middot; October 2026</div>
       </div>
       <div>
-        <h3>AI Coach: training dashboard</h3>
-        <p>A manual-log training dashboard for runners. I built it because every wearable app I tried asked for
-          more discipline in logging than it gave back. Each morning I log my training, sleep and how I feel,
-          and the app calls the Claude API to turn that log into a plain-language readiness briefing instead
-          of a wall of charts.</p>
-        <p class="aside">No OAuth and no watch sync, on purpose: the friction of writing it down by hand is
-          part of the point. Lightweight support for cycling, swimming, disc golf and hiking rides alongside
-          running.</p>
-        <p class="stack"><b>Built with</b> Next.js 15, React 19, Prisma 6, SQLite, Recharts, Tailwind CSS, Claude API.</p>
+        <h3>CoAchI: training dashboard and AI coach</h3>
+        <p>A personal training dashboard that pulls my own data from Garmin and turns it into a daily readiness
+          view, so I don't have to log anything by hand. Today shows readiness and training status, and the
+          rest follows from there: activities with routes and intervals, a route heatmap, mileage, personal
+          records, load and recovery trends, sleep and HRV, shoe mileage, steps and goals.</p>
+        <p>The coach is built on the Claude API. It writes a short morning brief and a daily suggestion from the
+          numbers, and a chat lets me ask questions about my own training, answered with tools that read the
+          same data as the dashboard. The metric formulas are plain, tested code and the AI only explains them.</p>
+        <p class="aside">It's a single-user project: the app sits behind Cloudflare Access, and the demo data in
+          the repository is invented.</p>
+        <p class="stack"><b>Built with</b> TypeScript, Hono and Preact on Cloudflare Workers, D1 and R2, GitHub Actions for the Garmin sync every three hours, the Garmin FIT SDK, uPlot charts, Claude API, an MCP server for the coach tools, and Vitest.</p>
+        <div class="links">
+          <a href="https://github.com/vilhohelenius/CoAchI" target="_blank" rel="noopener">Source on GitHub</a>
+        </div>
       </div>
     </article>
 
