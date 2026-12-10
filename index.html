@@ -316,27 +316,27 @@
     <article class="project major">
       <div class="project-meta">
         <div class="status live">Live</div>
-        <div class="kind">Web app &middot; October 2026</div>
+        <div class="kind">Web app &middot; October&ndash;December 2026</div>
       </div>
       <div>
-        <h3>Morning Hockey</h3>
-        <p>Last night's NHL results, with a focus on the Finnish players: their goals, assists and saves in each
-          game, plus standings, scoring leaders, a Finnish scoring race, and a page for every player and all
-          32 teams. It also has an analytics side: expected goals for skaters and goalies, win probabilities
-          for upcoming games, and a playoff forecast from 100,000 simulated seasons. Open it with your
-          morning coffee and the box scores are already waiting.</p>
-        <p>Sign-in is with Google, and the app stores only an anonymous Google ID, never an email. It saves
-          your favorite teams and players, and a spoiler-hide setting keeps the scores out of sight until
-          you've watched the highlights.</p>
+        <h3>xHockey</h3>
+        <p>NHL scores and analytics in one app. The front page shows last night's games with a spoiler shield, so
+          the results stay hidden until you decide to look, and a page for every game, player and team. Around
+          that are standings and a playoff forecast from simulated seasons, a Player of the Day, prime-time
+          games, scorer bingo and an archive by date. The app is available in Finnish and English.</p>
+        <p>The analytics side covers players, goalies, teams and lines: expected goals, wins above replacement,
+          on-ice impact (RAPM), goals saved above expected for goalies and point streaks, with a compare view
+          for any two players. Sign-in is with Google, and the app stores only an anonymous Google ID, never an
+          email, to keep your favorite teams and players.</p>
         <div class="shots">
-          <img src="img/hockey-etusivu-ottelukortti.png" width="1000" height="2168" loading="lazy" alt="Morning Hockey home screen showing a game card with goal timeline">
-          <img src="img/hockey-suomiporssi.png" width="1000" height="2168" loading="lazy" alt="Morning Hockey Finnish scoring race table">
-          <img src="img/hockey-analytiikka.png" width="1000" height="2168" loading="lazy" alt="Morning Hockey analytics page with line charts of points through the season">
+          <img src="img/xhockey-etusivu.png" width="1000" height="2168" loading="lazy" alt="xHockey home screen with game cards and the Finnish players of the night">
+          <img src="img/xhockey-tilastot.png" width="1000" height="2168" loading="lazy" alt="xHockey advanced player statistics table with country flags and team logos">
+          <img src="img/xhockey-ennusteet.png" width="1000" height="2168" loading="lazy" alt="xHockey playoff forecast with bars for each team and the biggest riser and faller">
         </div>
-        <p class="stack"><b>Built with</b> TypeScript on Cloudflare Pages Functions and D1, Python jobs on GitHub Actions that sync the public NHL API every 10 minutes, D3 charts, models from xGoalBoost. The interface is in Finnish.</p>
+        <p class="stack"><b>Built with</b> TypeScript on Cloudflare Pages Functions and D1, a cron Worker and Python jobs on GitHub Actions that sync the public NHL API every 10 minutes, XGBoost expected-goals and win-probability models from xGoalBoost.</p>
         <div class="links">
-          <a href="https://morning-hockey.pages.dev" target="_blank" rel="noopener">Open the app</a>
-          <a href="https://github.com/vilhohelenius/morning-hockey" target="_blank" rel="noopener">Source on GitHub</a>
+          <a href="https://xhockey-app.pages.dev" target="_blank" rel="noopener">Open the app</a>
+          <a href="https://github.com/vilhohelenius/xHockey" target="_blank" rel="noopener">Source on GitHub</a>
         </div>
       </div>
     </article>
@@ -372,7 +372,7 @@
           trust. The cause was a data leak: penalty-time columns are recorded after the shot, and a power-play
           goal ends the penalty. Removing them brought the score back to a believable 0.80.</p>
         <p>The same models now run in production. A second model, built on public NHL play-by-play data, gives
-          Morning Hockey its player xG and goalie goals-saved-above-expected, and a win-probability model feeds
+          xHockey its player xG and goalie goals-saved-above-expected, and a win-probability model feeds
           the game previews and the playoff forecast. There's also a live shot map: click the rink and see the
           goal chance from that spot.</p>
         <p class="stack"><b>Built with</b> Python, XGBoost, CatBoost, TabPFN-3.5 (Prior Labs API), Databricks (Free Edition) for Delta tables and the player xG analysis.</p>
